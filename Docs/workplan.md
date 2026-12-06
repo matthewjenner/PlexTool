@@ -191,6 +191,10 @@ recorded here should not need to live in anyone's head or local notes. ASCII pun
   docked Save footer always visible, and (b) auto-save after a successful Test connection / Test
   load-libraries. Also fixed a bug where saving before (re)loading Plex libraries could wipe the
   stored section mapping - BuildConfig now falls back to the previously saved section ids.
+- **xunit.v3 held at 3.2.x** (2026-12-06): xunit.v3 4.x defaults to Microsoft.Testing.Platform v2,
+  which errors under `dotnet test` in VSTest mode on the .NET 10 SDK. Moving to MTP mode would mean
+  migrating Core.Tests off xunit v2 too, and Avalonia.Headless.XUnit 12.2.1 is still built against
+  xunit.v3 3.2.2. Revisit when Avalonia's headless package moves to xunit.v3 4.x.
 
 ## Backlog (next phase)
 

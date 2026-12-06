@@ -21,11 +21,11 @@ jobs:
   release:
     runs-on: windows-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - uses: actions/setup-dotnet@v4
+      - uses: actions/setup-dotnet@v6
         with:
-          dotnet-version: '10.0.x'
+          global-json-file: global.json
 
       - name: Read version from Directory.Build.props
         id: version
@@ -73,7 +73,7 @@ jobs:
 
       - name: Install Velopack CLI
         if: steps.tag-check.outputs.SKIP == 'false'
-        run: dotnet tool install -g vpk --version 1.2.0
+        run: dotnet tool install -g vpk --version 1.2.161
 
       - name: Pack with Velopack
         if: steps.tag-check.outputs.SKIP == 'false'

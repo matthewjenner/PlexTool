@@ -165,13 +165,16 @@ The `X-Plex-Token` is a secret (in `secrets.dat`). Nothing else about Plex is st
 - Backends and UI are validated by manual smoke tests and, in P6, a live end-to-end run against a
   throwaway structure on the real server.
 
-## Dependencies (NuGet, latest as of 2026-07-02)
+## Dependencies (NuGet, latest as of 2026-12-06)
 
-- `Avalonia`, `Avalonia.Desktop`, `Avalonia.Themes.Fluent`, `Avalonia.Fonts.Inter` 12.0.5
+- SDK: .NET 10 LTS, locked by `global.json` (`10.0.100`, `rollForward: latestFeature`, no
+  prerelease) - any GA 10.0.x SDK, never .NET 11. CI's `setup-dotnet` reads the same file.
+- `Avalonia`, `Avalonia.Desktop`, `Avalonia.Themes.Fluent`, `Avalonia.Fonts.Inter` 12.2.1
 - `AvaloniaUI.DiagnosticsSupport` 2.2.3 (Debug only)
 - `CommunityToolkit.Mvvm` 8.4.2
-- `SSH.NET` 2025.1.0
-- `System.Security.Cryptography.ProtectedData` 10.0.9
-- `Velopack` 1.2.0
-- Test: `Microsoft.NET.Test.Sdk` 18.7.0, `xunit` 2.9.3, `xunit.runner.visualstudio` 3.1.5,
-  `FluentAssertions` 7.2.2 (pinned - 8.x is a paid license), `coverlet.collector` 10.0.1
+- `SSH.NET` 2026.0.1 (2025.1.0 had two high-severity advisories)
+- `System.Security.Cryptography.ProtectedData` 10.0.15 (stays on the 10.0.x line with the LTS)
+- `Velopack` 1.2.161 (CI's `vpk` tool pinned to the same version)
+- Test: `Microsoft.NET.Test.Sdk` 18.12.0, `xunit` 2.9.3, `xunit.runner.visualstudio` 4.0.2,
+  `FluentAssertions` 7.2.2 (pinned - 8.x is a paid license), `coverlet.collector` 10.1.1,
+  `Avalonia.Headless.XUnit` 12.2.1, `xunit.v3` 3.2.2 (held - see workplan decisions log)
